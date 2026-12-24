@@ -1,5 +1,7 @@
 # PFS Sky-Subtraction QA
 
+Examples of the outputs from a PFS processing run (run29) are in [`run29/`](run29/).
+
 Quality-assurance tool for PFS/Subaru sky subtraction. It measures what is left in
 sky spectra after sky subtraction, per arm (blue `b`, red `r`, NIR `n`), in one of
 three 2D DRP data products chosen with `--data_type`:

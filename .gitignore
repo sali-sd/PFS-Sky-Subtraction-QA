@@ -2,6 +2,9 @@
 PFS_SkySubQA_*.csv
 PFS_SkySubQA_*.pdf
 SkySubQA_*Log_*.txt
+
+# Example outputs from a PFS processing run
+!run29/**
 *.log
 nohup.out
 
