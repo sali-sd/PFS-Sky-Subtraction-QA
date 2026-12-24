@@ -1,7 +1,9 @@
 # Generated QA outputs from skysubQA.py
 PFS_SkySubQA_*.csv
 PFS_SkySubQA_*.pdf
-SkySubQA_Log_*.txt
+SkySubQA_*Log_*.txt
+*.log
+nohup.out
 
 # macOS
 .DS_Store
