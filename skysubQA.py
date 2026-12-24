@@ -61,7 +61,7 @@ CONT_RANGES = {'b': (380, 650), 'r': (700, 890), 'n': (940, 1260)}
 ARM_FULL_RANGES = {'b': (380, 650), 'r': (630, 970), 'n': (940, 1260)}
 # Percentile bounds for arm zoom y-limits (NIR uses tighter window due to spikes)
 ARM_YLIM_PCTS = {'b': (5, 95), 'r': (5, 95), 'n': (16, 84)}
-INT_HALF_WIDTH  = 3 * 0.08   # ±3 pixels × 0.08 nm/pixel = 0.24 nm
+INT_HALF_WIDTH  = 3 * 0.08   # nm; sky lines are summed within ±0.24 nm of the peak
 MIN_SEP         = 0.5        # nm — minimum wavelength separation for sky line deduplication
 VISITS_PER_PAGE = 50
 BAD_ARM_THRESHOLD  = 0.8     # exclude arm if >80% of its pixels are flagged bad/missing
@@ -491,6 +491,11 @@ def process_visits_merged(visits, collections, cpu_cores, repo):
 
     summary_results.sort(key=lambda x: visits_order.index(x[0]))
     visit_str = f"{visits_order[0]}-{visits_order[-1]}"
+
+    if not all_rows_skyline:
+        raise RuntimeError(
+            f"No usable SKY fibers in any of the {len(visits_order)} pfsMerged visits. "
+            f"See the per-visit messages above.")
 
     # --- Sky line data CSV ---
     skyline_file = f"PFS_SkySubQA_pfsMerged_SkyLineResiduals_Visits={visit_str}_Collections={collections_safe}.csv"
@@ -1219,6 +1224,11 @@ def process_visits_calibrated(visits, collections, cpu_cores, repo):
 
     summary_results.sort(key=lambda x: visits_order.index(x[0]))
     visit_str = f"{visits_order[0]}-{visits_order[-1]}"
+
+    if not all_rows_skyline:
+        raise RuntimeError(
+            f"No usable SKY fibers in any of the {len(visits_order)} pfsCalibrated visits. "
+            f"See the per-visit messages above.")
 
     # --- Sky line data CSV ---
     skyline_file = f"PFS_SkySubQA_pfsCalibrated_SkyLineResiduals_Visits={visit_str}_Collections={collections_safe}.csv"
@@ -2497,6 +2507,9 @@ def run_merged(repo, collections, cpu_cores):
                                for dataRef in butler.registry.queryDatasets('pfsMerged')})
     #visits = sorted([141567, 141568])
 
+    if not visits:
+        raise RuntimeError(f"No pfsMerged visits found in collections={collections!r} (repo={repo!r})")
+
     visit_str = f"{visits[0]}-{visits[-1]}"
     log_file  = f"SkySubQA_pfsMerged_Log_Visits={visit_str}_Collections={collections_safe}.txt"
 
@@ -2516,6 +2529,9 @@ def run_calibrated(repo, collections, cpu_cores):
     visits           = sorted({dataRef.dataId['visit']
                                for dataRef in butler.registry.queryDatasets('pfsCalibrated')})
     #visits = sorted([141567, 141568])
+
+    if not visits:
+        raise RuntimeError(f"No pfsCalibrated visits found in collections={collections!r} (repo={repo!r})")
 
     visit_str = f"{visits[0]}-{visits[-1]}"
     log_file  = f"SkySubQA_pfsCalibrated_Log_Visits={visit_str}_Collections={collections_safe}.txt"

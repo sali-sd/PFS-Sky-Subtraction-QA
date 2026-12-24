@@ -102,7 +102,7 @@ separately, to the sky model, with known sky lines masked.
 1. Subtract the fitted continuum from the sky model, leaving the sky lines.
 2. In 2.5 nm windows, find the peak of each window. Keep the 10 strongest lines, at least
    0.5 nm apart, within 550–640 nm (`b`), 820–950 nm (`r`) and 1000–1250 nm (`n`).
-3. For each line, sum the sky-subtracted flux and the sky-line model over ±0.24 nm (±3 pixels) and
+3. For each line, sum the sky-subtracted flux and the sky-line model within ±0.24 nm of the peak and
    take their ratio as a percentage.
 4. The residual for that fiber and arm is the median of the 10 ratios.
 
