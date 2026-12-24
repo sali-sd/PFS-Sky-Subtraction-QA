@@ -1,9 +1,6 @@
 # PFS Sky-Subtraction QA
 
-Examples of the outputs from a PFS processing run (run29) are in [`run29/`](run29/).
-
-Quality-assurance tool for PFS/Subaru sky subtraction. It measures what is left in
-sky spectra after sky subtraction, per arm (blue `b`, red `r`, NIR `n`), in one of
+Quality-assurance tool for PFS/Subaru sky subtraction. It measures residual flux in the sky fibers after sky subtraction, per arm (blue `b`, red `r`, NIR `n`), in one of
 three 2D DRP data products chosen with `--data_type`:
 
 | `--data_type` | What is measured | Grouped by | Flux units |
@@ -87,8 +84,8 @@ or the **Science Platform**), run it as a shell command: `!python skysubQA.py <o
   product. For each visit, `pfsConfig` gives the fibers with `targetType == SKY` and
   `fiberStatus == GOOD`.
 - **`pfsCoadd`:** every `obj_group` of the given combination whose `catId` is a sky
-  catalog, taken to be the 4-digit IDs starting with 1 (1000–1999). Other `catId`s are
-  science targets or flux standards and are not read. Each object is also required to
+  catalog, taken to be the 4-digit IDs starting with 1 (1000–1999). Other `catId`s that have
+  science targets or flux standards are not read. Each object is also required to
   have `targetType == SKY`. All sky `catId`s are pooled into one set of outputs.
 
 ### 2. Measuring each spectrum
@@ -105,7 +102,7 @@ separately, to the sky model, with known sky lines masked.
 1. Subtract the fitted continuum from the sky model, leaving the sky lines.
 2. In 2.5 nm windows, find the peak of each window. Keep the 10 strongest lines, at least
    0.5 nm apart, within 550–640 nm (`b`), 820–950 nm (`r`) and 1000–1250 nm (`n`).
-3. For each line, sum the sky-subtracted flux and the sky-line model over ±0.24 nm and
+3. For each line, sum the sky-subtracted flux and the sky-line model over ±0.24 nm (±3 pixels) and
    take their ratio as a percentage.
 4. The residual for that fiber and arm is the median of the 10 ratios.
 
@@ -139,3 +136,5 @@ types and `Collections=<collection>_Combination=<combination>` for `pfsCoadd`.
 
 Files with the same name are overwritten, so use a different `--qa_output_dir` to keep
 earlier results.
+
+**Examples of the outputs from a PFS processing run (run29) are in [`run29/`](run29/).**
