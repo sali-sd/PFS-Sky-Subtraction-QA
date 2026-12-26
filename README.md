@@ -136,5 +136,3 @@ types and `Collections=<collection>_Combination=<combination>` for `pfsCoadd`.
 
 Files with the same name are overwritten, so use a different `--qa_output_dir` to keep
 earlier results.
-
-**Examples of the outputs from a PFS processing run (run29) are in [`run29/`](run29/).**
