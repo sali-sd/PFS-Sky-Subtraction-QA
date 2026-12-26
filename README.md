@@ -72,8 +72,6 @@ nohup python skysubQA.py <options> > skysubQA.log 2>&1 &
 tail -f skysubQA.log
 ```
 
-From a Jupyter notebook on a server with the PFS stack (for example **Hilo**, **Mitaka**
-or the **Science Platform**), run it as a shell command: `!python skysubQA.py <options>`.
 `python skysubQA.py --help` lists all options.
 
 ## How it works
